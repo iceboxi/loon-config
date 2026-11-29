@@ -1,0 +1,19 @@
+#!name = Alienware Arena 每日造訪
+#!desc = 每日造訪：用 Safari 登入並開一次 control-center 擷取 Cookie，之後每天定時重新載入。新 Giveaway：定期檢查最新 giveaway，有新的就通知
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+
+[Argument]
+capture_cookie = switch,true,type=boolean,tag=擷取 Cookie,desc=開著時每次在 Safari 開 control-center 都會順便更新 Cookie
+checkin_cron = input,"5 9 * * *",type=string,tag=造訪時間,desc=Cron 表示式；實際造訪會再往後隨機延遲
+max_delay_minutes = select,15,5,0,type=number,tag=隨機延遲上限（分鐘）,desc=在造訪時間後 0 到此分鐘之間隨機挑一個時間
+giveaway_watch = switch,true,type=boolean,tag=新 Giveaway 通知,desc=定期檢查 /ucf/Giveaway 指向的最新 giveaway
+giveaway_cron = input,"17 * * * *",type=string,tag=Giveaway 檢查頻率,desc=Cron 表示式，預設每小時一次
+
+[Script]
+response if ${url} ~= /^https:\/\/www\.alienwarearena\.com\/control-center/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/iceboxi/loon-config/main/checkin/alienwarearena.js") with enable=${capture_cookie}, tag="Alienware Arena 擷取 Cookie", timeout=10
+cron ${checkin_cron} then script("https://raw.githubusercontent.com/iceboxi/loon-config/main/checkin/alienwarearena.js", {${max_delay_minutes}}) with tag="Alienware Arena 每日造訪", timeout=1000
+cron ${giveaway_cron} then script("https://raw.githubusercontent.com/iceboxi/loon-config/main/checkin/alienwarearena_giveaway.js") with enable=${giveaway_watch}, tag="Alienware Arena 新 Giveaway", timeout=30
+
+[MitM]
+hostname = www.alienwarearena.com

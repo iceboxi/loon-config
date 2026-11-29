@@ -6,6 +6,7 @@
 |---|---|
 | `config/Loon_NoProxy_Adblock.conf` | 主設定，iOS / tvOS 共用 |
 | `plugins/SideStore_Loopback.lpx` | 取代 LocalDevVPN，需要 Loon 3.5.3 (Build 1007) 以上 |
+| `checkin/AlienwareArena.lpx` | Alienware Arena 每日造訪 control-center、新 Giveaway 通知 |
 | `checkin/` | 每日簽到範本：plugin、腳本、測試 |
 
 ## 使用
