@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 擋下 ca-p12 / ca-passphrase 有值的 commit：那是 MITM 憑證私鑰，進了公開 repo 別人就能解密裝置上被 MITM 的流量。
+set -euo pipefail
+
+pattern='^[[:space:]]*ca-(p12|passphrase)[[:space:]]*=[[:space:]]*[^[:space:]]'
+leaked=()
+while IFS= read -r -d '' file; do
+  if git show ":$file" | grep -qE "$pattern"; then
+    leaked+=("$file")
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if [ ${#leaked[@]} -eq 0 ]; then
+  exit 0
+fi
+
+echo "commit 被擋下：下列檔案的 ca-p12 / ca-passphrase 有值（MITM 憑證私鑰）" >&2
+printf '  %s\n' "${leaked[@]}" >&2
+echo "清空後重新 git add 再 commit：" >&2
+echo "  sed -i '' -E 's/^([[:space:]]*ca-(p12|passphrase)[[:space:]]*=).*/\\1/' <檔案>" >&2
+exit 1

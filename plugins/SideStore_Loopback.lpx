@@ -1,0 +1,10 @@
+#!name = SideStore Loopback
+#!desc = 取代 LocalDevVPN：把送往 10.7.0.1 的封包對調來源與目的 IP 後送回本機，供 SideStore 續簽
+#!system = iOS,iPadOS
+#!loon_version = 3.5.3(1007)
+
+[General]
+include-tun = 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect

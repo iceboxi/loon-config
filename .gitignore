@@ -1,0 +1,6 @@
+# 含 MITM 憑證私鑰的本機設定
+/Loon_NoProxy_Adblock.conf
+*.local.conf
+# kelee 的 plugin 沒有開源授權，只留本機比對用
+/kelee/
+.DS_Store

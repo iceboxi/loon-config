@@ -1,0 +1,15 @@
+#!name = 範例站每日簽到
+#!desc = 開啟網站一次擷取 Cookie，之後每天定時簽到
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+
+[Argument]
+capture_cookie = switch,true,type=boolean,tag=擷取 Cookie,desc=取得 Cookie 後可關閉
+checkin_cron = input,"5 9 * * *",type=string,tag=簽到時間,desc=Cron 表示式
+
+[Script]
+request if ${url} ~= /^https:\/\/example\.com\/api\/user\/profile/i then script("https://raw.githubusercontent.com/iceboxi/loon-config/main/checkin/example_checkin.js") with enable=${capture_cookie}, tag="範例站 擷取 Cookie", timeout=10
+cron ${checkin_cron} then script("https://raw.githubusercontent.com/iceboxi/loon-config/main/checkin/example_checkin.js") with tag="範例站 每日簽到", timeout=30
+
+[MitM]
+hostname = example.com
