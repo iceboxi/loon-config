@@ -45,6 +45,17 @@ test("ID 不同：更新記錄並通知新的 Giveaway", () => {
   assert.equal(result.notifications[0].attach.openUrl, "https://www.alienwarearena.com/ucf/show/2177001/Giveaway/some-game-steam-key-giveaway");
 });
 
+test("延遲：隨機等 0–5 分鐘才發請求", () => {
+  const result = run({ random: () => 0.5, httpReply: CURRENT });
+  assert.deepEqual(result.timerDelays, [2.5 * 60 * 1000]);
+  assert.equal(result.httpCalls.length, 1);
+});
+
+test("延遲：不會超過 5 分鐘", () => {
+  const result = run({ random: () => 0.999999, httpReply: CURRENT });
+  assert.ok(result.timerDelays[0] < 5 * 60 * 1000);
+});
+
 test("網路錯誤：不通知、不改記錄", () => {
   const result = run({ store: { alienwarearena_last_giveaway_id: "2176689" }, httpReply: { error: "timeout" } });
   assert.equal(result.notifications.length, 0);
