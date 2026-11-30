@@ -2,7 +2,8 @@
 #!desc = 只擋 YouTube 的 QUIC（UDP 443），不做 MitM。Apple TV 上沒有 YouTube 去廣告腳本，單開這個不會去廣告；config 預設關閉
 #!system = tvOS
 
-# [Rule] 必須和 YouTube_QUIC_Fallback.lpx 一致（plugins/youtube_quic_fallback.test.mjs 會檢查）；Loon 的 [Rule] 不能引用 [Argument]，所以開關是 config 裡這個 plugin 的 enabled
+# 規則同 devchristian1337 YouTube.lpx 的 [Rule]（那個 plugin 不套用到 tvOS）。不可加 MitM：有使用者回報 Apple TV 的 YouTube 被 MitM 後斷網
+# Loon 的 [Rule] 不能引用 [Argument]，所以開關是 config 裡這個 plugin 的 enabled
 
 [Rule]
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
