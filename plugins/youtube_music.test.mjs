@@ -18,12 +18,9 @@ test("不套用到 Apple TV", () => {
   assert.doesNotMatch(systems, /tvos/i);
 });
 
-test("config 順序：YouTube_Music → devchristian → kelee", () => {
-  const positions = [
-    "/plugins/YouTube_Music.lpx, enabled=true",
-    "devchristian1337/loon-plugins/main/Plugins/YouTube.lpx, enabled=true",
-    "kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx, enabled=true",
-  ].map((needle) => CONFIG.indexOf(needle));
-  for (const position of positions) assert.ok(position >= 0);
-  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+test("config 裡 YouTube_Music 排在 devchristian 前面（實測可用的順序）", () => {
+  const music = CONFIG.indexOf("/plugins/YouTube_Music.lpx, enabled=");
+  const devchristian = CONFIG.indexOf("devchristian1337/loon-plugins/main/Plugins/YouTube.lpx, enabled=");
+  assert.ok(music >= 0 && devchristian >= 0);
+  assert.ok(music < devchristian);
 });

@@ -6,7 +6,7 @@
 |---|---|
 | `config/Loon_NoProxy_Adblock.conf` | 主設定，iOS / tvOS 共用 |
 | `plugins/SideStore_Loopback.lpx` | 取代 LocalDevVPN，需要 Loon 3.5.3 (Build 1007) 以上 |
-| `plugins/YouTube_Music.lpx` | 只把 YouTube Music 交給 Maasea 腳本（背景播放、鎖定畫面顯示歌曲），要排在 devchristian 前面 |
+| `plugins/YouTube_Music.lpx` | 只把 YouTube Music 交給 Maasea 腳本（去廣告、背景播放），YouTube App 交給 devchristian |
 | `plugins/YouTube_QUIC_Fallback.lpx` | 擋 YouTube 的 QUIC、逼它走 TCP，讓 MitM 腳本看得到流量 |
 | `plugins/YouTube_QUIC_Fallback_tvOS.lpx` | 同上的 Apple TV 版，config 預設關閉 |
 | `checkin/AlienwareArena.lpx` | Alienware Arena 每日造訪 control-center、新 Giveaway 通知 |

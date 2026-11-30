@@ -1,9 +1,9 @@
 #!name = YouTube Music（Maasea）
-#!desc = 只把 YouTube Music App 的請求交給 Maasea 腳本：去廣告、背景播放（鎖定畫面顯示歌曲）、歌詞翻譯。要排在 devchristian 的 YouTube plugin 前面
+#!desc = 只把 YouTube Music App 的請求交給 Maasea 腳本：去廣告、背景播放、歌詞翻譯。YouTube App 交給 devchristian 的 YouTube plugin
 #!system = iOS,iPadOS,macOS
 #!loon_version = 3.5.1(978)
 
-# 每條腳本都必須帶 youtubemusic 的 User-Agent 條件（plugins/youtube_music.test.mjs 會檢查）：YouTube App 要落到後面的 devchristian；devchristian 不幫 YouTube Music 開背景播放
+# 每條腳本都必須帶 youtubemusic 的 User-Agent 條件（plugins/youtube_music.test.mjs 會檢查）：YouTube App 只交給 devchristian，不被 Maasea 重複處理；devchristian 不支援 YouTube Music
 
 [Argument]
 captionLang = select,"zh-Hant","zh-Hans","ja","ko","en","off",type=string,tag=歌詞翻譯語言
