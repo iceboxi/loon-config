@@ -1,0 +1,21 @@
+#!name = YouTube Music（Maasea）
+#!desc = 只把 YouTube Music App 的請求交給 Maasea 腳本：去廣告、背景播放（鎖定畫面顯示歌曲）、歌詞翻譯。要排在 devchristian 的 YouTube plugin 前面
+#!system = iOS,iPadOS,macOS
+#!loon_version = 3.5.1(978)
+
+# 每條腳本都必須帶 youtubemusic 的 User-Agent 條件（plugins/youtube_music.test.mjs 會檢查）：YouTube App 要落到後面的 devchristian；devchristian 不幫 YouTube Music 開背景播放
+
+[Argument]
+captionLang = select,"zh-Hant","zh-Hans","ja","ko","en","off",type=string,tag=歌詞翻譯語言
+blockUpload = switch,false,type=boolean,tag=隱藏上傳按鈕
+blockImmersive = switch,false,type=boolean,tag=隱藏選段按鈕
+
+[Script]
+response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i && ${request.header['User-Agent']} ~= /youtubemusic/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js", {${captionLang}, ${blockUpload}, ${blockImmersive}}) with tag="YouTube Music 回應", requires_body=true, binary_body_mode=true
+
+request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i && ${request.header['User-Agent']} ~= /youtubemusic/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js", {${captionLang}}) with tag="YouTube Music 播放初始化", requires_body=true, binary_body_mode=true
+
+request if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event/i && ${request.header['User-Agent']} ~= /youtubemusic/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js", {${captionLang}, ${blockUpload}, ${blockImmersive}}) with tag="YouTube Music log_event", requires_body=true, binary_body_mode=true
+
+[MitM]
+hostname = youtubei.googleapis.com, *.googlevideo.com
