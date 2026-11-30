@@ -6,6 +6,8 @@
 |---|---|
 | `config/Loon_NoProxy_Adblock.conf` | 主設定，iOS / tvOS 共用 |
 | `plugins/SideStore_Loopback.lpx` | 取代 LocalDevVPN，需要 Loon 3.5.3 (Build 1007) 以上 |
+| `plugins/YouTube_QUIC_Fallback.lpx` | 擋 YouTube 的 QUIC，讓 kelee YouTube 去廣告的 MitM 腳本看得到流量 |
+| `plugins/YouTube_QUIC_Fallback_tvOS.lpx` | 同上的 Apple TV 版，config 預設關閉 |
 | `checkin/AlienwareArena.lpx` | Alienware Arena 每日造訪 control-center、新 Giveaway 通知 |
 | `checkin/` | 每日簽到範本：plugin、腳本、測試 |
 

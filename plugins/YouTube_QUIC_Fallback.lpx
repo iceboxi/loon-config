@@ -1,0 +1,20 @@
+#!name = YouTube QUIC 回退
+#!desc = 擋掉 YouTube API 與影片的 QUIC（UDP 443），逼 App 改走 TCP，讓 YouTube 去廣告 plugin 的 MitM 腳本看得到流量
+#!system = iOS,iPadOS,macOS
+#!loon_version = 3.5.1(978)
+
+# [Rule] 必須和 YouTube_QUIC_Fallback_tvOS.lpx 一致（plugins/youtube_quic_fallback.test.mjs 會檢查）；#!system 不可加 tvOS，Apple TV 由那個檔案的開關控制
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+# 認不出 QUIC 時的備援，只擋 UDP 443
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Rewrite]
+# Alt-Svc 會讓 App 下次又先試 HTTP/3，被擋後才退回 TCP，多一輪延遲
+response if ${url} ~= /^https:\/\/[\w-]+\.googlevideo\.com\//i then response.header.set("Alt-Svc", "clear")
+
+[MitM]
+hostname = *.googlevideo.com
